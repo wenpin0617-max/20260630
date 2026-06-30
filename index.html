@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>財務安全感 14 分檢測表｜Stock60s</title>
+  <meta name="description" content="用 7 題自我檢測，判斷你目前是財務高風險區、過渡區，還是安全區。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070a0e;
+      --panel: #101720;
+      --panel2: #151d27;
+      --silver: #d7dde5;
+      --gold: #d8b766;
+      --gold2: #f4dc9a;
+      --line: rgba(216,183,102,.18);
+      --line2: rgba(215,221,229,.22);
+      --text: #f0eadc;
+      --muted: rgba(240,234,220,.72);
+      --faint: rgba(240,234,220,.46);
+      --green: #34d399;
+      --green2: #a7f3d0;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 72% -10%, rgba(216,183,102,.13), transparent 34rem),
+        radial-gradient(circle at 8% 24%, rgba(52,211,153,.08), transparent 30rem),
+        linear-gradient(180deg, #070a0e 0%, #090d12 50%, #05070a 100%);
+      color: var(--text);
+      font-family: "Noto Sans TC", sans-serif;
+      line-height: 1.98;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(215,221,229,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(216,183,102,.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      mask-image: linear-gradient(to bottom, black, transparent 82%);
+    }
+    .page { position: relative; z-index: 1; }
+    .hero {
+      min-height: 92svh;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, .72fr);
+      gap: 0;
+      align-items: end;
+      padding: 70px clamp(22px, 7vw, 88px);
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .copy { position: relative; z-index: 2; padding-right: clamp(0px, 4vw, 44px); }
+    .copy::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 126px;
+      width: clamp(76px, 10vw, 132px);
+      height: 1px;
+      background: linear-gradient(to right, var(--gold), rgba(215,221,229,.2), transparent);
+      transform: translateX(46%);
+    }
+    .brand {
+      color: var(--gold);
+      font: 600 12px/1.5 "IBM Plex Mono", monospace;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    h1 {
+      margin: 0;
+      max-width: 980px;
+      font-family: "Noto Serif TC", serif;
+      font-size: clamp(42px, 7.2vw, 92px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+    h1 span { color: var(--gold2); text-shadow: 0 0 54px rgba(216,183,102,.22); }
+    .hero p {
+      max-width: 760px;
+      margin: 34px 0 42px;
+      color: var(--muted);
+      font-size: clamp(19px, 2.35vw, 24px);
+      line-height: 2.05;
+      border-left: 2px solid var(--line);
+      padding-left: 22px;
+    }
+    .portrait {
+      align-self: center;
+      justify-self: end;
+      width: min(470px, 100%);
+      aspect-ratio: 4 / 5;
+      margin-left: clamp(-108px, -7vw, -42px);
+      margin-bottom: -4px;
+      position: relative;
+      z-index: 1;
+      opacity: .82;
+      overflow: hidden;
+      border: 1px solid rgba(215,221,229,.13);
+      background: rgba(16,23,32,.76);
+      box-shadow: 0 0 0 1px rgba(216,183,102,.08) inset, -54px 0 96px rgba(7,10,14,.78), 0 28px 80px rgba(0,0,0,.35);
+    }
+    .portrait::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(216,183,102,.18);
+      z-index: 2;
+    }
+    .portrait::after {
+      content: "FINANCIAL DIAGNOSIS";
+      position: absolute;
+      left: 24px;
+      bottom: 22px;
+      z-index: 3;
+      color: rgba(216,183,102,.84);
+      font: 600 11px/1 "IBM Plex Mono", monospace;
+      letter-spacing: .26em;
+      text-shadow: 0 2px 14px rgba(0,0,0,.9);
+    }
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center 15%;
+      filter: grayscale(.12) contrast(1.03) saturate(.82);
+    }
+    .portrait .fade {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(to top, rgba(5,7,10,.78), transparent 48%), linear-gradient(to right, rgba(7,10,14,.82), rgba(7,10,14,.16) 38%, transparent 68%);
+    }
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 220px));
+      gap: 1px;
+      max-width: 720px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+    .meta div { background: rgba(10,15,21,.92); padding: 18px; }
+    .meta strong {
+      display: block;
+      color: var(--gold2);
+      font: 600 24px/1.1 "IBM Plex Mono", monospace;
+      margin-bottom: 7px;
+    }
+    .meta small {
+      color: var(--faint);
+      display: block;
+      font-size: clamp(22px, 2.4vw, 28px);
+      font-weight: 800;
+      line-height: 1.22;
+      font-family: "Noto Serif TC", serif;
+    }
+    section { padding: 88px clamp(22px, 7vw, 88px); }
+    .inner { max-width: 1080px; margin: 0 auto; }
+    .label {
+      color: var(--gold);
+      font: 600 11px/1.4 "IBM Plex Mono", monospace;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .lead {
+      max-width: 850px;
+      margin: 0 0 44px;
+      color: var(--muted);
+      font-size: clamp(20px, 2.35vw, 25px);
+      line-height: 2.05;
+    }
+    .scale {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      margin-bottom: 30px;
+    }
+    .scale div {
+      background: rgba(10,15,21,.94);
+      padding: 20px;
+      min-height: 124px;
+    }
+    .scale strong {
+      display: block;
+      color: var(--gold2);
+      font: 700 34px/1 "IBM Plex Mono", monospace;
+      margin-bottom: 12px;
+    }
+    .scale p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.75; }
+    .question-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .question {
+      border: 1px solid rgba(216,183,102,.18);
+      background: linear-gradient(180deg, rgba(21,29,39,.96), rgba(10,15,21,.96));
+      padding: 24px;
+      min-height: 300px;
+      position: relative;
+      overflow: hidden;
+    }
+    .question::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--green), var(--gold), transparent);
+      opacity: .7;
+    }
+    .q-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .q-no {
+      color: var(--gold2);
+      font: 700 32px/1 "IBM Plex Mono", monospace;
+    }
+    .q-tag {
+      color: var(--gold);
+      border: 1px solid rgba(216,183,102,.22);
+      background: rgba(216,183,102,.06);
+      padding: 7px 9px;
+      font: 600 10px/1 "IBM Plex Mono", monospace;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .question h2 {
+      margin: 0 0 10px;
+      font-family: "Noto Serif TC", serif;
+      font-size: clamp(24px, 3vw, 32px);
+      line-height: 1.28;
+    }
+    .question > p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.9;
+    }
+    .options {
+      display: grid;
+      gap: 8px;
+    }
+    .option {
+      display: grid;
+      grid-template-columns: 40px minmax(0, 1fr) 52px;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(215,221,229,.12);
+      background: rgba(5,7,10,.45);
+      padding: 10px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .box {
+      width: 22px;
+      height: 22px;
+      border: 1px solid rgba(216,183,102,.42);
+      display: inline-block;
+      justify-self: center;
+      background: rgba(216,183,102,.04);
+    }
+    .pts {
+      color: var(--gold2);
+      font: 700 14px/1 "IBM Plex Mono", monospace;
+      text-align: right;
+    }
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .result {
+      min-height: 310px;
+      border: 1px solid rgba(216,183,102,.2);
+      background: rgba(10,15,21,.94);
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+    }
+    .result::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 4px;
+      background: var(--gold);
+    }
+    .result.risk::before { background: var(--red); }
+    .result.mid::before { background: var(--amber); }
+    .result.safe::before { background: var(--green); }
+    .score {
+      color: var(--gold2);
+      font: 700 48px/1 "IBM Plex Mono", monospace;
+      margin-bottom: 16px;
+    }
+    .result h2 {
+      margin: 0 0 12px;
+      font-family: "Noto Serif TC", serif;
+      font-size: 28px;
+      line-height: 1.3;
+    }
+    .result p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.9;
+    }
+    .next {
+      border: 1px solid rgba(215,221,229,.14);
+      background: rgba(215,221,229,.045);
+      padding: 14px;
+      color: var(--silver);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+    .action {
+      background: rgba(10,15,21,.94);
+      padding: 24px;
+      min-height: 210px;
+    }
+    .action b {
+      display: block;
+      color: var(--gold2);
+      font: 700 34px/1 "IBM Plex Mono", monospace;
+      margin-bottom: 16px;
+    }
+    .action h3 {
+      margin: 0 0 10px;
+      font-family: "Noto Serif TC", serif;
+      font-size: 24px;
+      line-height: 1.35;
+    }
+    .action p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.85;
+    }
+    .locked {
+      border: 1px solid rgba(216,183,102,.24);
+      background: linear-gradient(135deg, rgba(216,183,102,.1), transparent 32%), rgba(8,12,17,.94);
+      padding: clamp(28px, 5vw, 48px);
+      display: grid;
+      grid-template-columns: 70px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+    .lock {
+      width: 62px;
+      height: 62px;
+      border: 1px solid rgba(216,183,102,.32);
+      display: grid;
+      place-items: center;
+      color: var(--gold2);
+      font: 700 24px/1 "IBM Plex Mono", monospace;
+      background: rgba(216,183,102,.06);
+    }
+    .locked h2 {
+      margin: 0 0 14px;
+      font-family: "Noto Serif TC", serif;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.28;
+    }
+    .locked p {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 2;
+    }
+    .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 0 18px;
+      border: 1px solid rgba(216,183,102,.32);
+      color: var(--text);
+      text-decoration: none;
+      background: rgba(216,183,102,.08);
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+    .btn svg { width: 20px; height: 20px; flex: 0 0 auto; }
+    .btn.primary {
+      background: linear-gradient(135deg, rgba(216,183,102,.24), rgba(215,221,229,.08));
+      color: var(--gold2);
+    }
+    footer {
+      padding: 34px clamp(22px, 7vw, 88px) 44px;
+      border-top: 1px solid var(--line);
+      color: var(--faint);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; padding-top: 46px; min-height: auto; }
+      .copy::after { display: none; }
+      .portrait { justify-self: start; width: min(360px, 88vw); margin: 34px 0 0; }
+      .meta, .scale, .question-grid, .result-grid, .action-grid { grid-template-columns: 1fr; }
+      .locked { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="copy">
+        <div class="brand">STOCK60S / FINANCIAL SAFETY / 14-POINT CHECK</div>
+        <h1>你的<br><span>財務安全感</span><br>有幾分？</h1>
+        <p>真正的安全感，不只是存款數字，而是失業、家人支出、職涯轉換來臨時，你還有沒有選擇權。</p>
+        <div class="meta">
+          <div><strong>7Q</strong><small>自我檢測</small></div>
+          <div><strong>14</strong><small>滿分判讀</small></div>
+          <div><strong>3</strong><small>風險區間</small></div>
+        </div>
+      </div>
+      <figure class="portrait">
+        <img src="portrait-v2.png" alt="Stock60s 形象照">
+        <span class="fade"></span>
+      </figure>
+    </section>
+
+    <section>
+      <div class="inner">
+        <div class="label">DIAGNOSIS 01 / SELF CHECK</div>
+        <p class="lead">請給自己打分數。每題 0 到 2 分，最後把 7 題加總，看看你現在的財務安全感在哪一區。</p>
+        <div class="scale">
+          <div><strong>0</strong><p>完全沒有。這一項目前會讓你在遇到變故時很脆弱。</p></div>
+          <div><strong>1</strong><p>有一點。已經有基礎，但重大變故來時還不夠穩。</p></div>
+          <div><strong>2</strong><p>很充足。這一項能提供你實際緩衝與選擇權。</p></div>
+        </div>
+        <div class="question-grid">
+          <article class="question">
+            <div class="q-top"><div class="q-no">01</div><div class="q-tag">EMERGENCY FUND</div></div>
+            <h2>緊急預備金</h2>
+            <p>如果明天失業，你的存款可以支撐多久？</p>
+            <div class="options">
+              <div class="option"><span class="box"></span><span>不到 1 個月</span><span class="pts">0分</span></div>
+              <div class="option"><span class="box"></span><span>1 到 6 個月</span><span class="pts">1分</span></div>
+              <div class="option"><span class="box"></span><span>超過 6 個月</span><span class="pts">2分</span></div>
+            </div>
+          </article>
+          <article class="question">
+            <div class="q-top"><div class="q-no">02</div><div class="q-tag">INCOME SOURCE</div></div>
+            <h2>收入來源</h2>
+            <p>你的收入有幾個來源？</p>
+            <div class="options">
+              <div class="option"><span class="box"></span><span>只有一份薪水</span><span class="pts">0分</span></div>
+              <div class="option"><span class="box"></span><span>兩個收入來源</span><span class="pts">1分</span></div>
+              <div class="option"><span class="box"></span><span>三個以上收入來源</span><span class="pts">2分</span></div>
+            </div>
+          </article>
+          <article class="question">
+            <div class="q-top"><div class="q-no">03</div><div class="q-tag">DEBT PRESSURE</div></div>
+            <h2>負債壓力</h2>
+            <p>如果失去收入，負債會讓你立刻崩潰嗎？</p>
+            <div class="options">
+              <div class="option"><span class="box"></span><span>很有可能</span><span class="pts">0分</span></div>
+              <div class="option"><span class="box"></span><span>有壓力但可承受</span><span class="pts">1分</span></div>
+              <div class="option"><span class="box"></span><span>幾乎沒影響</span><span class="pts">2分</span></div>
+            </div>
+          </article>
+          <article class="question">
+            <div class="q-top"><div class="q-no">04</div><div class="q-tag">WORK OPTION</div></div>
+            <h2>工作選擇權</h2>
+            <p>你敢跟老闆說：「這份工作我不做了」嗎？</p>
+            <div class="options">
+              <div class="option"><span class="box"></span><span>完全不敢</span><span class="pts">0分</span></div>
+              <div class="option"><span class="box"></span><span>可以但會很焦慮</span><span class="pts">1分</span></div>
+              <div class="option"><span class="box"></span><span>可以冷靜做決定</span><span class="pts">2分</span></div>
+            </div>
+          </article>
+          <article class="question">
+            <div class="q-top"><div class="q-no">05</div><div class="q-tag">FAMILY RISK</div></div>
+            <h2>家庭風險</h2>
+            <p>如果家人生病需要一筆錢，你有能力處理嗎？</p>
+            <div class="options">
+              <div class="option"><span class="box"></span><span>沒辦法</span><span class="pts">0分</span></div>
+              <div class="option"><span class="box"></span><span>勉強可以</span><span class="pts">1分</span></div>
+              <div class="option"><span class="box"></span><span>有準備</span><span class="pts">2分</span></div>
+            </div>
+          </article>
+          <article class="question">
+            <div class="q-top"><div class="q-no">06</div><div class="q-tag">SELF INVESTMENT</div></div>
+            <h2>投資自己的能力</h2>
+            <p>你想上課、進修、創業時，會因為沒錢直接放棄嗎？</p>
+            <div class="options">
+              <div class="option"><span class="box"></span><span>常常如此</span><span class="pts">0分</span></div>
+              <div class="option"><span class="box"></span><span>偶爾如此</span><span class="pts">1分</span></div>
+              <div class="option"><span class="box"></span><span>不太會</span><span class="pts">2分</span></div>
+            </div>
+          </article>
+          <article class="question">
+            <div class="q-top"><div class="q-no">07</div><div class="q-tag">SLEEP QUALITY</div></div>
+            <h2>睡眠品質</h2>
+            <p>你最近是否常因錢睡不好？</p>
+            <div class="options">
+              <div class="option"><span class="box"></span><span>經常</span><span class="pts">0分</span></div>
+              <div class="option"><span class="box"></span><span>偶爾</span><span class="pts">1分</span></div>
+              <div class="option"><span class="box"></span><span>幾乎沒有</span><span class="pts">2分</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="inner">
+        <div class="label">DIAGNOSIS 02 / RISK LEVEL</div>
+        <p class="lead">把 7 題分數加總後，對照下面三個區間。分數不是拿來責備自己，而是幫你看清楚下一步要先補哪裡。</p>
+        <div class="result-grid">
+          <article class="result risk">
+            <div class="score">0-5</div>
+            <h2>財務高風險區</h2>
+            <p>你的問題可能不是收入太低，而是缺乏緩衝資源。任何意外都容易讓你被迫做出壓力決策。</p>
+            <div class="next">優先順序：先存緊急預備金，降低高壓負債，避免讓自己更脆弱的消費與投資。</div>
+          </article>
+          <article class="result mid">
+            <div class="score">6-10</div>
+            <h2>財務過渡區</h2>
+            <p>你已經有一定安全感，但遇到重大變故仍容易被影響。現在要補的是穩定度與備援能力。</p>
+            <div class="next">優先順序：增加第二收入來源、補家庭風險準備、建立更穩定的現金流。</div>
+          </article>
+          <article class="result safe">
+            <div class="score">11-14</div>
+            <h2>財務安全區</h2>
+            <p>恭喜。你擁有的不是存款，而是選擇權。你可以換工作、休息、投資自己，而不是被現實推著走。</p>
+            <div class="next">優先順序：投資自己、累積資產、擴大長期選擇權。</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="inner">
+        <div class="label">DIAGNOSIS 03 / NEXT STEP</div>
+        <p class="lead">真正有用的檢測，不只讓你知道分數，也要讓你知道下一步怎麼補強。</p>
+        <div class="action-grid">
+          <div class="action"><b>01</b><h3>補安全墊</h3><p>低於 6 分時，先不要急著追求高報酬。你的第一任務，是讓自己遇到失業或急用錢時不會立刻崩潰。</p></div>
+          <div class="action"><b>02</b><h3>補現金流</h3><p>6 到 10 分時，開始建立第二收入來源，並降低單一薪水中斷時的壓力。</p></div>
+          <div class="action"><b>03</b><h3>補選擇權</h3><p>11 分以上時，把錢用來投資能力、資產與長期自由度，讓你有更多人生選項。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="inner">
+        <div class="locked">
+          <div class="lock">🔒</div>
+          <div>
+            <div class="label">LIVE ONLY</div>
+            <h2>直播保留：不同分數的人，下一步怎麼調整</h2>
+            <p>這張表先讓你知道自己的財務安全感在哪個位置。直播會再用案例拆：0 到 5 分的人怎麼先補預備金，6 到 10 分的人怎麼建立第二收入，11 分以上的人怎麼把存款變成真正的選擇權。</p>
+            <div class="buttons">
+              <a class="btn primary" href="https://www.tiktok.com/@stock60s?_r=1&_t=ZS-96qAIhkMUTv" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 5.8c1.1.9 2.3 1.4 3.7 1.5v3.2c-1.4 0-2.7-.3-3.9-1v5.8c0 3.5-2.4 5.8-5.8 5.8-3.2 0-5.7-2.3-5.7-5.4 0-3.4 2.7-5.5 6.2-5.2v3.3c-1.6-.3-2.8.5-2.8 1.8 0 1.2 1 2.1 2.3 2.1 1.4 0 2.4-.8 2.4-2.7V2.9h3.1c.1 1.1.3 2.1.5 2.9z"/></svg>
+                TikTok 直播
+              </a>
+              <a class="btn" href="https://www.instagram.com/xiaostock60s" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.4 2.8h9.2c2.6 0 4.6 2 4.6 4.6v9.2c0 2.6-2 4.6-4.6 4.6H7.4c-2.6 0-4.6-2-4.6-4.6V7.4c0-2.6 2-4.6 4.6-4.6zm0 2.9c-1 0-1.7.7-1.7 1.7v9.2c0 1 .7 1.7 1.7 1.7h9.2c1 0 1.7-.7 1.7-1.7V7.4c0-1-.7-1.7-1.7-1.7H7.4zm4.6 2.3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 2.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm4.4-3.2a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>
+                Instagram
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Stock60s 教學分享。本文為個人財務觀念、風險檢查與現金流管理之教育整理，不構成任何投資建議、理財商品推薦、報酬保證或個別財務規劃建議；實際規劃仍應依個人收入、支出、家庭責任、風險承受度與專業諮詢調整。
+  </footer>
+</body>
+</html>
